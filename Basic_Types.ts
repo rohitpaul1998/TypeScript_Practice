@@ -440,3 +440,97 @@ function totalCalc(a: number, b: number, operation: mathOperation): number {
 }
 
 console.log(totalCalc(12, 12, add)); 
+
+
+
+/**
+ * 
+ * FUNCTION OVERLOADING
+ * 
+ * @Notes
+ * 
+ * 1. Sometimes one function should handle different kinds of input and the output should match the intput.
+ * 2. Usually you pass in an argument, you get an output of its type only
+ * 3. Take, for example, a function that doubles something. You pass in a number, it doubles it. You pass in a string, it repeats it
+ * 4. With the usage of union types, Ts knows the result is either string or a number
+ * 5. How overloading fixes this? 
+ * -> We need to write multiple signatures for each of the valid combination.
+ * -> A signature is a function's first line with no body
+ * -> Below them comes one real implementation that handles every case. Usually using the typeof operator.
+ * 
+ */
+
+
+// example 
+function makingDouble(x: number): number
+function makingDouble(x: string): string
+function makingDouble(x: number | string): number | string { // hovering over the fn name i got: function makingDouble(x: number): number (+1 overload)
+    if (typeof x === "number"){
+        return x * 2
+    }
+    return x + x
+}
+
+console.log(makingDouble(10));
+console.log(makingDouble("Hey"));
+
+
+// exmaple - what if there are more than 2 inputs and they could be of different type
+function advancedMakingDouble(y: number): number
+function advancedMakingDouble(y: string): string
+function advancedMakingDouble(y: string, separator?: string): string // here we use optional for separator because not every call sends a separator
+// if we by mistake make separator as not optional, we would require to pass 2 string inputs for every signature
+
+function advancedMakingDouble(y: number | string, separator?: string): number | string {
+    if (typeof y === "number"){
+        return y * 2
+    } else if (separator !== undefined){
+        return y + separator + y
+    } else {
+        return y + y
+    }
+}
+
+console.log(advancedMakingDouble(2342));
+console.log(advancedMakingDouble("HELLO"));
+console.log(advancedMakingDouble("hi", "-"));
+
+
+
+
+/**
+ * 
+ *  CALLBACK FUNCTIONS
+ * 
+ * @Notes
+ * 
+ * 1. A callback function is something you give to another function as a parameter to basically "call this when youre ready"
+ * 2. 
+ */
+
+
+let families: famType[] = [
+    {
+        name: "Kathir",
+        age: 27
+    },
+    {
+        name: "Rohit",
+        age: 28
+    }
+]
+
+type famType = {
+    name: string,
+    age: number
+}
+
+
+function getData(name: famType[]): string[] {
+    return name.map((n) => n.name)
+}
+
+console.log(getData(families));
+
+
+

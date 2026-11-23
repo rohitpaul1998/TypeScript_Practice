@@ -305,3 +305,49 @@ function totalCalc(a, b, operation) {
     return operation(a, b);
 }
 console.log(totalCalc(12, 12, add));
+function makingDouble(x) {
+    if (typeof x === "number") {
+        return x * 2;
+    }
+    return x + x;
+}
+console.log(makingDouble(10));
+console.log(makingDouble("Hey"));
+// if we by mistake make separator as not optional, we would require to pass 2 string inputs for every signature
+function advancedMakingDouble(y, separator) {
+    if (typeof y === "number") {
+        return y * 2;
+    }
+    else if (separator !== undefined) {
+        return y + separator + y;
+    }
+    else {
+        return y + y;
+    }
+}
+console.log(advancedMakingDouble(2342));
+console.log(advancedMakingDouble("HELLO"));
+console.log(advancedMakingDouble("hi", "-"));
+/**
+ *
+ *  CALLBACK FUNCTIONS
+ *
+ * @Notes
+ *
+ * 1. A callback function is something you give to another function as a parameter to basically "call this when youre ready"
+ * 2.
+ */
+var families = [
+    {
+        name: "Kathir",
+        age: 27
+    },
+    {
+        name: "Rohit",
+        age: 28
+    }
+];
+function getData(name) {
+    return name.map(function (n) { return n.name; });
+}
+console.log(getData(families));
