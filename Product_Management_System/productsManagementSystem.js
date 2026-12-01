@@ -191,5 +191,124 @@ function testingProducts() {
         console.log(testProduct);
     }
 }
-// calling above function
-testingProducts();
+// Updating a product..
+function updateProduct(id, change) {
+    // getting the individual product Id
+    const product = getIndividualProductByItsId(id);
+    // incase there there's an incorrect id
+    if (product === undefined) {
+        console.log("WARNING: Please enter a valid Product ID!");
+        return undefined;
+    }
+    // validating every provided change before changing anything 
+    if (change.productName !== undefined) {
+        const newName = change.productName.trim();
+        if (newName === "") {
+            console.log("WARNING: Product name cannot be empty.");
+            return undefined;
+        }
+        // another product (not this one) already has this name?
+        const nameTakenByAnother = products.some((prod) => prod.productID !== id && prod.productName.toLowerCase() === newName.toLowerCase());
+        if (nameTakenByAnother) {
+            console.log(`WARNING: Another product is already named "${newName}".`);
+            return undefined;
+        }
+    }
+    if (change.description !== undefined && change.description.trim() === "") {
+        console.log("WARNING: Description cannot be empty.");
+        return undefined;
+    }
+    if (change.price !== undefined && change.price <= 0) {
+        console.log("WARNING: Please enter a valid price. No free Products!");
+        return undefined;
+    }
+    if (change.stock !== undefined && (change.stock < 0 || !Number.isInteger(change.stock))) {
+        console.log("WARNING: Please enter a valid stock number.");
+        return undefined;
+    }
+    // all checks passed. now im applying each provided change
+    if (change.productName !== undefined) {
+        product.productName = change.productName.trim();
+    }
+    if (change.description !== undefined) {
+        product.description = change.description.trim();
+    }
+    if (change.price !== undefined) {
+        product.price = change.price;
+    }
+    if (change.category !== undefined) {
+        product.category = change.category;
+    }
+    if (change.stock !== undefined) {
+        product.stock = change.stock;
+        product.availabilityStatus = getAvailabilityStatusFromStock(change.stock); // status follows stock
+    }
+    // returning the updated product
+    return product;
+}
+/**
+ * Deleting a product
+ * 1. Find the product by id – not found? warn and stop
+ * 2. Rebuild the array with every product EXCEPT this one
+ * 3. Return the deleted product
+ */
+function deleteProduct(id) {
+    const product = getIndividualProductByItsId(id);
+    if (product === undefined) {
+        console.log("WARNING: Please enter a valid Product ID!");
+        return undefined;
+    }
+    products = products.filter((prod) => prod.productID !== id);
+    return product;
+}
+/**
+ * Searching products by name
+ * Case-insensitive, matches any part of the name ("sony" finds "Sony WH-1000XM5 Headphones")
+ */
+function searchProductsByName(searchText) {
+    const text = searchText.trim().toLowerCase();
+    if (text === "") {
+        return [];
+    }
+    return products.filter((prod) => prod.productName.toLowerCase().includes(text));
+}
+/**
+ * Filtering products by category
+ */
+function filterProductsByCategory(category) {
+    return products.filter((prod) => prod.category === category);
+}
+/**
+ * Sorting products
+ * Each function sorts a COPY, so the original products array stays in its original order.
+ */
+// Sort by price – low to high
+function sortByPriceLowToHigh() {
+    return [...products].sort((a, b) => a.price - b.price);
+}
+// Sort by price – high to low
+function sortByPriceHighToLow() {
+    return [...products].sort((a, b) => b.price - a.price);
+}
+// Sort by name – A to Z
+function sortByNameAToZ() {
+    return [...products].sort((a, b) => a.productName.localeCompare(b.productName));
+}
+// ===== TESTS =====
+// UPDATE
+console.log(updateProduct(101, { price: 89.99 })); // price changes
+console.log(updateProduct(105, { stock: 0 })); // Anker cable → Out of Stock
+console.log(updateProduct(102, { stock: 30 })); // Hydro Flask → In Stock
+console.log(updateProduct(101, { productName: "Sony WH-1000XM5 Headphones" })); // WARN: name taken
+console.log(updateProduct(101, { price: -5 })); // WARN: price
+console.log(updateProduct(999, { price: 10 })); // WARN: not found
+// DELETE
+console.log(deleteProduct(102)); // returns the deleted product
+console.log(deleteProduct(999)); // WARN: not found
+console.table(getAllProducts()); // 102 is gone
+// SEARCH, FILTER, SORT
+console.table(searchProductsByName("sony")); // Sony headphones + Sony Bravia
+console.table(filterProductsByCategory("Footwear"));
+console.table(sortByPriceLowToHigh());
+console.table(sortByPriceHighToLow());
+console.table(sortByNameAToZ());

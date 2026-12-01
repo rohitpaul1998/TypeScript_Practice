@@ -1,3 +1,4 @@
+"use strict";
 /**
  *
  * ARRAYS AND OBJECTS - PART 1
@@ -8,37 +9,17 @@
  * 3.
  *
  */
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
-    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
-        if (ar || !(i in from)) {
-            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
-            ar[i] = from[i];
-        }
-    }
-    return to.concat(ar || Array.prototype.slice.call(from));
-};
 var _a, _b, _c;
 // example 1
-var namesOfFamilyMembers = ["Gerard", "Shamitha", "Rohit", "Ritika"];
-var agesOfFamilyMemebers = [58, 53, 28, 26];
-var fmailyFlags = [true, false]; // same as boolean[]
-var cities = ["Chennai", "Bengaluru"];
-var scores = [];
+const namesOfFamilyMembers = ["Gerard", "Shamitha", "Rohit", "Ritika"];
+let agesOfFamilyMemebers = [58, 53, 28, 26];
+let fmailyFlags = [true, false]; // same as boolean[]
+let cities = ["Chennai", "Bengaluru"];
+let scores = [];
 namesOfFamilyMembers.push("Harry");
 console.log(namesOfFamilyMembers);
 // we can have mixed elements too in an array
-var mixedSignals = ["Happy", 20, "Sad", 19, "Flirt", 18, "Indifferent", 17];
+let mixedSignals = ["Happy", 20, "Sad", 19, "Flirt", 18, "Indifferent", 17];
 /**
  *
  * Reading, changing, and counting items
@@ -50,7 +31,7 @@ var mixedSignals = ["Happy", 20, "Sad", 19, "Flirt", 18, "Indifferent", 17];
  *
  */
 // example
-var fruits = ["Apple", "Banana", "CFruit", "Dragon Fruit"];
+const fruits = ["Apple", "Banana", "CFruit", "Dragon Fruit"];
 console.log(fruits[0]); //print Apple
 console.log(fruits[fruits.length - 1]); //prints the last item in the list
 console.log(fruits.length);
@@ -58,13 +39,13 @@ fruits[2] = "CSomeFruit";
 console.log(fruits);
 console.log(fruits[10]); // this will result in undefined because there is no such thing as a tenth index
 // const arrays can still change  but readonly arrays cant. A const array means you can't replace the whole array , but you can change what's inside it.
-var colours = ["Red", "Black", "White"];
+const colours = ["Red", "Black", "White"];
 colours.push("Navy Blue");
 // colours = ["off white"]  --> Cannot assign to 'colours' because it is a constant.
-var days = ["Mon", "Tue", "Wed", "Thur", "Fri"];
+const days = ["Mon", "Tue", "Wed", "Thur", "Fri"];
 // days.push("Saturday") --> this property .push() does not exist on readonly string
 // 2D arrays - array inside an array
-var exAndOhGame = [
+const exAndOhGame = [
     ["X", "O", "X"],
     ["O", "X", "O"],
     ["X", "O", "X"]
@@ -81,13 +62,12 @@ console.log(exAndOhGame[2][1]);
  *
  */
 // example
-for (var _i = 0, fruits_1 = fruits; _i < fruits_1.length; _i++) {
-    var fruit = fruits_1[_i];
-    console.log("Wow so I like ".concat(fruit, " so much!"));
+for (const fruit of fruits) {
+    console.log(`Wow so I like ${fruit} so much!`);
 }
 // basic for loop
-for (var f = 0; f < fruits.length; f++) {
-    console.log("".concat(f + 1, ". ").concat(fruits[f]));
+for (let f = 0; f < fruits.length; f++) {
+    console.log(`${f + 1}. ${fruits[f]}`);
 }
 /**
  *
@@ -95,23 +75,23 @@ for (var f = 0; f < fruits.length; f++) {
  *
  */
 // Q1 - Create a typed array movies containing "Inception", "Interstellar", "Tenet", and print it.
-var amcTheatreShowingMoviesToday = ['Iception', 'Interstellar', 'Tenet'];
+const amcTheatreShowingMoviesToday = ['Iception', 'Interstellar', 'Tenet'];
 console.log(amcTheatreShowingMoviesToday);
 // Q2 - Create an empty, properly typed array marks for numbers. Then add 78, 92 and 65 to it, and print it.
-var costOfTheAMCTheatreMovies = [];
+const costOfTheAMCTheatreMovies = [];
 costOfTheAMCTheatreMovies.push(10.99, 20.99, 21.99, 16.8);
 console.log(costOfTheAMCTheatreMovies);
 // Q3 - Using movies, print the first movie, the last movie (without typing the number 2) and the total count, in one sentence.
-console.log("First: ".concat(amcTheatreShowingMoviesToday[0]));
-console.log("Last: ".concat(amcTheatreShowingMoviesToday[amcTheatreShowingMoviesToday.length - 1]));
-console.log("Total: ".concat(amcTheatreShowingMoviesToday.length));
+console.log(`First: ${amcTheatreShowingMoviesToday[0]}`);
+console.log(`Last: ${amcTheatreShowingMoviesToday[amcTheatreShowingMoviesToday.length - 1]}`);
+console.log(`Total: ${amcTheatreShowingMoviesToday.length}`);
 // Q4 - Replace the second movie with "Dunkirk" and print the array
 amcTheatreShowingMoviesToday[1] = 'Dunkirk';
 console.log(amcTheatreShowingMoviesToday);
 // Q5 - Create an array ids that can hold both numbers and strings, containing 101, "A-102" and 103.
-var personInfo = ["A10", 10, "A-1019", 19];
+const personInfo = ["A10", 10, "A-1019", 19];
 // Q6 - Create a weekdays array with "Mon", "Tue", "Wed" that cannot be changed. Print its length. Then try to push "Thu" and read the error (then remove that line).
-var weekdaysArray = ["Mon", "Tue", "Wed"];
+const weekdaysArray = ["Mon", "Tue", "Wed"];
 console.log(weekdaysArray.length);
 // weekdaysArray.push("thur") -> Property 'push' does not exist on type 'readonly string[]
 /**
@@ -133,12 +113,12 @@ console.log(weekdaysArray.length);
  * Items are reached by their index, starting at 0.
  */
 // simple example - a list of similar things
-var marks = [90, 99, 100, 71];
+const marks = [90, 99, 100, 71];
 marks[2]; //reads 100
 console.log(marks[2]); //prints 100
 marks.push(50); //adds 50 as new element at the last
 console.log(marks); //prints entire array
-var stud = {
+const stud = {
     name: "Rohit Paul",
     age: 28,
     studentId: "S000010",
@@ -146,11 +126,11 @@ var stud = {
 };
 stud.name; //reads Rohit Paul
 stud.age; //reads 28
-console.log("Student ".concat(stud.studentId, " is doing well.")); //template literal
+console.log(`Student ${stud.studentId} is doing well.`); //template literal
 console.log(stud.studentClass); //prints E2 - Jr Dev.
 // Array or object? An array is a list of similar things. An object is one thing described with details.
 // Arrays of objects: This is a list of objects. Real data is almost always a list of objects: users, products, tasks, test data, API responses etc.
-var studs = [
+const studs = [
     { name: "Katy Perry", age: 29, studentClass: "E2 - Sr. Dev.", studentId: "K000009" },
     { name: "Taylor Swifr", age: 27, studentClass: "E2 - Tester", studentId: "K000011" },
     { name: "Okish Maine", age: 40, studentClass: "E2 - Super Sr. Dev.", studentId: "OK00010" }
@@ -160,7 +140,7 @@ studs[0].name; //should read Katy Perry
 studs[2].studentClass; //should read E2 - Super Sr. Dev.
 console.log(studs[0].name); //should print Katy Perry
 console.log(studs[2].studentClass); //should print E2 - Super Sr. Dev.
-var studRecords = {
+const studRecords = {
     rohitMarks: {
         Botany: 95,
         Zoology: 81,
@@ -176,10 +156,10 @@ var studRecords = {
     studentId: "US2356"
 };
 // The way to access the properties of this object...
-console.log("Rohit's score in Math:", studRecords.rohitMarks.Math);
+console.log(`Rohit's score in Math:`, studRecords.rohitMarks.Math);
 // the way to access the items of an array is by accessing its index first..
-console.log("The class that Rohit is in is:", studRecords.classStrength[0]);
-var gamerBoy = {
+console.log(`The class that Rohit is in is:`, studRecords.classStrength[0]);
+const gamerBoy = {
     gamerName: "Rohit Paul",
     gamerAge: 28,
     gamerHobby: [
@@ -193,17 +173,17 @@ var gamerBoy = {
 console.log((_a = gamerBoy.gamerHobby) === null || _a === void 0 ? void 0 : _a[2]);
 // another alternative is to use an if stmt
 if (gamerBoy.gamerHobby) {
-    console.log("There are totally ".concat((_b = gamerBoy.gamerHobby) === null || _b === void 0 ? void 0 : _b.length, " hobbies."));
-    console.log("Rohit's favorite hobby is ".concat((_c = gamerBoy.gamerHobby) === null || _c === void 0 ? void 0 : _c[2], " "));
+    console.log(`There are totally ${(_b = gamerBoy.gamerHobby) === null || _b === void 0 ? void 0 : _b.length} hobbies.`);
+    console.log(`Rohit's favorite hobby is ${(_c = gamerBoy.gamerHobby) === null || _c === void 0 ? void 0 : _c[2]} `);
 }
-var learners = [
+const learners = [
     { name: "Rohit Paul", city: "Chennai", score: 95 },
     { name: "Kathiravan", city: "Tanjore", score: 97 },
     { name: "Murugan", city: "Chennai", score: 97.5 },
     { name: "Leon S Kennedy", city: "Raccoon City", score: 98 },
     { name: "Ada", city: "Raccoon City", score: 70 }
 ];
-var learners2 = [
+const learners2 = [
     { name: "Rohit Paul", city: "Chennai", score: 95 },
     { name: "Kathiravan", city: "Tanjore", score: 94 },
     { name: "Murugan", city: "Chennai", score: 90 },
@@ -211,19 +191,19 @@ var learners2 = [
     { name: "Ada", city: "Raccoon City", score: 92 }
 ];
 //if i want to only get the names of the learners...
-var learnerNamesOnly = learners.map(function (l) { return l.name; });
+const learnerNamesOnly = learners.map((l) => l.name);
 console.log(learnerNamesOnly);
-console.log("Newest trainee to E2 is ".concat(learnerNamesOnly[0]));
-console.log("".concat(learnerNamesOnly[0], "'s trainer is ").concat(learnerNamesOnly[2]));
+console.log(`Newest trainee to E2 is ${learnerNamesOnly[0]}`);
+console.log(`${learnerNamesOnly[0]}'s trainer is ${learnerNamesOnly[2]}`);
 //if i want to get back a certain name or record from the array...
-var learnersWhoScoredHighest = learners.filter(function (l2) {
+const learnersWhoScoredHighest = learners.filter((l2) => {
     if (l2.score >= 97) {
         return l2.name;
     }
 });
 console.log(learnersWhoScoredHighest);
-console.log("".concat(learnersWhoScoredHighest[0].name, " scored ").concat(learners[1].score, ". Bravo!"));
-console.log("".concat(learnersWhoScoredHighest[1].name, " scored ").concat(learners[2].score, ". Wow!!"));
+console.log(`${learnersWhoScoredHighest[0].name} scored ${learners[1].score}. Bravo!`);
+console.log(`${learnersWhoScoredHighest[1].name} scored ${learners[2].score}. Wow!!`);
 //if i want to find only a particular item...
 // const findACertainLearnerWithLowestScore = learners.find((l3) => l3.name === "Rohit Paul")
 // console.log(findACertainLearnerWithLowestScore?.score)// we use optional here because TS needs to plan if an item isnt found. In that case, it has to return undefined
@@ -233,24 +213,24 @@ console.log("".concat(learnersWhoScoredHighest[1].name, " scored ").concat(learn
  * .some() --> returns true or false. Checks if one element satisfies a specific condition
  * .every() --> Checks if all elements satifies the condition. Both return a boolean without mutating the array
  */
-var checkIfTheresALearnerWhoScoredLess = learners.some(function (l4) { return l4.score < 97; });
+const checkIfTheresALearnerWhoScoredLess = learners.some((l4) => l4.score < 97);
 console.log(checkIfTheresALearnerWhoScoredLess);
 //If i want to check all elements that satisfies the condition
-var checkIfTheresSomeOrAllNames = learners.every(function (l5) { return l5.score <= 95; });
+const checkIfTheresSomeOrAllNames = learners.every((l5) => l5.score <= 95);
 console.log(checkIfTheresSomeOrAllNames); // prints false because not all element has the score 95 or below
 // Because every asks: "is every single learner's score 95 or less?" One learner who doesn't fit is enough to make the answer false.
 // Kathiravan's 97 is above 95, so not all learners pass, and the result is false.
 // every stops at the first failure, because one failure already settles the answer.
 //another scenrario: when the score is actually 95 and less for all learners...
-var checkIfTheresSomeOrAllNames2 = learners2.every(function (l5) { return l5.score <= 95; });
+const checkIfTheresSomeOrAllNames2 = learners2.every((l5) => l5.score <= 95);
 console.log(checkIfTheresSomeOrAllNames2); // prints true because all the elements in the array has the score 95 and below
 //Say if i want to find the totals or max value or average values...
-var findTheTotalScoreOnly = learners.reduce(function (total, l) { return total + l.score; }, 0);
+const findTheTotalScoreOnly = learners.reduce((total, l) => total + l.score, 0);
 console.log(findTheTotalScoreOnly);
 //here total takes the initial value 0 and then l.score gets the first score value and returns the result
 //then the total + l.score which is total + next score value. This returns the total and so on...
 //If i want to rank the names of learners from last to first....
-var sortOrderFromFirstToLast = __spreadArray([], learners2, true).sort(function (a, b) { return b.score - a.score; }).map(function (l) { return l.name; });
+const sortOrderFromFirstToLast = [...learners2].sort((a, b) => b.score - a.score).map((l) => l.name);
 console.log(sortOrderFromFirstToLast);
 /**
  *
@@ -262,8 +242,8 @@ console.log(sortOrderFromFirstToLast);
  *
  */
 // example
-var somethingLearner = learners[0];
-var city = somethingLearner.city;
+const somethingLearner = learners[0];
+const { city } = somethingLearner;
 console.log(city);
 // Destructuring with renaming
 /**
@@ -275,7 +255,7 @@ console.log(city);
  * @syntax
  * { originalName: newName }
  */
-var personName = somethingLearner.name, personScore = somethingLearner.score; //here personName and personScore get the object properties of name and score from 
+const { name: personName, score: personScore } = somethingLearner; //here personName and personScore get the object properties of name and score from 
 // somethingLearner
 console.log(personName, personScore);
 // Array Destructuring
@@ -289,7 +269,7 @@ console.log(personName, personScore);
 // console.log(firstOne.name, secondOne.name);
 // short way - [ ] on the left means "take items out of an array by position"
 //index: 0         1
-var firstOne = learners[0], secondOne = learners[1];
+const [firstOne, secondOne] = learners;
 console.log(firstOne.name, secondOne.name);
 // Destructuring inside a callback
 /**
@@ -297,14 +277,13 @@ console.log(firstOne.name, secondOne.name);
  * forEach gives your function one learner object each time it goes round
  */
 //long way: l is a parameter that holds one learner object on each turn of the loop. I read its properties with l.name and l.score.
-learners.forEach(function (l) {
-    console.log("".concat(l.name, " scored ").concat(l.score, " marks!"));
+learners.forEach((l) => {
+    console.log(`${l.name} scored ${l.score} marks!`);
 });
 //short way: I destructure the object right in the parameter. { name, score } takes those two properties out of each learner and turns
 //them into variables, so I can use name and score directly. The names inside {} must match real property names in Learning.
-learners.forEach(function (_a) {
-    var name = _a.name, score = _a.score;
-    console.log("Short way btw: ".concat(name, " has scored ").concat(score));
+learners.forEach(({ name, score }) => {
+    console.log(`Short way btw: ${name} has scored ${score}`);
 });
 // Object Spread: copy and change
 /**
@@ -313,14 +292,26 @@ learners.forEach(function (_a) {
  * a new object while type checking the result
  */
 // example 1 - long way
-var firstObj = learners[0];
-var updatedObj = {
+const firstObj = learners[0];
+const updatedObj = {
     name: firstObj.name,
     city: firstObj.city,
     score: 100
 };
 // example 2 - short way - instead of using objects and accessing its properties like above manually.. we can use the object spread
-var secondObj = learners[1];
-var thirdObj = learners[2];
-var spreadObj = __assign(__assign({}, secondObj), thirdObj);
+const secondObj = learners[1];
+const thirdObj = learners[2];
+const spreadObj = Object.assign(Object.assign({}, secondObj), thirdObj);
 console.log(spreadObj);
+/**
+ * @notes
+ * Here as you can see in the terminal, when you tried to printout 2 object spreads, the first one '...secondObj' was
+ * overwritten by the second one '...thirdObj'. If you had only given 1 spread, it would have printed only ...secondObj.
+ *
+ * Reason: Spread doesn't put two objects side by side. It merges them into one, and the later one wins on any matching names.
+ */
+// Array Spread
+/**
+ * @Notes
+ *
+ */ 

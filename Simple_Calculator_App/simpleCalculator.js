@@ -18,7 +18,7 @@ function performAddition(a, b) {
         console.log(`${b} is not a valid number. Please enter a valid number.`);
         return undefined;
     }
-    else if (a === null || typeof b === null) {
+    else if (a === null || b === null) {
         console.log(`${a} and ${b} are not valid numbers. Please enter valid numbers.`);
         return undefined;
     }
@@ -91,14 +91,18 @@ const performDivision = (a, b) => {
     }
     else if (b === 0) {
         console.log("No infinity operation allowed.");
-        return NaN;
+        return undefined;
     }
     else if (typeof a === "number" && typeof b === "number") {
         return a / b; //returns the quotient
     }
 };
 const getRemainderFromDivision = (a, b) => {
-    if (typeof a === "number" && typeof b === "number") {
+    if (b === 0) {
+        console.log("No infinity operation allowed.");
+        return undefined;
+    }
+    else if (typeof a === "number" && typeof b === "number") {
         // getting the remainder
         const getRemainder = a % b;
         return getRemainder; //returns the remainder

@@ -1,3 +1,4 @@
+"use strict";
 /**
  *
  * BASIC BUILDING BLOCKS: STRING, NUMBER, & BOOLEAN TYPES
@@ -12,12 +13,12 @@
  *
  */
 // example 1 - strings and booleans
-var firstName = "Rohit";
-var lastName = "Paul";
-var personAge = 28;
-var isPersonOfAdultAge = true || false;
-var employer = 'E2 InfoSystems';
-var personEmployer = "Rohit is employed by ".concat(employer);
+const firstName = "Rohit";
+const lastName = "Paul";
+let personAge = 28;
+let isPersonOfAdultAge = true || false;
+let employer = 'E2 InfoSystems';
+let personEmployer = `Rohit is employed by ${employer}`;
 /**
  *
  * @Numbers_and_Boolean_Notes
@@ -32,12 +33,12 @@ var personEmployer = "Rohit is employed by ".concat(employer);
  * Booleans usually come from comparisson or checks
  */
 // example 2 - numbers and booleans
-var someRandomNumber = 2000;
+let someRandomNumber = 2000;
 someRandomNumber = 47879;
 console.log(someRandomNumber);
-var online = 1;
-var isAnyoneAlive = false;
-var isAnyoneOnline = online > 0;
+let online = 1;
+const isAnyoneAlive = false;
+const isAnyoneOnline = online > 0;
 console.log(isAnyoneOnline);
 /**
  *
@@ -60,7 +61,7 @@ console.log(isAnyoneOnline);
  *
  */
 // Example for any type
-var somethingStrange = 2143;
+let somethingStrange = 2143;
 somethingStrange = "brace me";
 somethingStrange = {
     beSoFreakingReal: 2
@@ -69,7 +70,7 @@ somethingStrange = true;
 //somethingStrange.toUpperCase() -> this will error out: TypeError: somethingStrange.toUpperCase is not a function since somethingStrange is a boolean variable now
 // console.log(somethingStrange);
 // Example for unknown type
-var yolo = "hello";
+let yolo = "hello";
 yolo = 100.77;
 // yolo.toUpperCase() -> this will be erroring out as yolo is of type unknown and TS blocks this line as we need to first check its type before using it at all
 console.log(yolo);
@@ -115,8 +116,8 @@ function infiniteLoop() {
  *
  */
 // example of void type usage
-var clickAction = function (clicking) {
-    console.log("I have clicked on this: ".concat(clicking));
+const clickAction = (clicking) => {
+    console.log(`I have clicked on this: ${clicking}`);
 };
 clickAction("submit button");
 /**
@@ -130,8 +131,8 @@ clickAction("submit button");
  * 3. In TS, tuples dont actually prevent us from pushing on extra elements after creating
  */
 // example for tuple 
-var sampleTuple = [255, 0, 222]; // --> this is valid
-var fruitsAndTheirPriceResponse = ["Apple", 20]; // --> see how it follows the order. But if you change the order in values..
+const sampleTuple = [255, 0, 222]; // --> this is valid
+const fruitsAndTheirPriceResponse = ["Apple", 20]; // --> see how it follows the order. But if you change the order in values..
 // const fruitsAndTheirPriceResponse2: fruitsHTTPResponse = [2033.2, "banana"] // --> this will error out saying Type 'number' is not assignable to type 'string'
 // In TS, tuples dont actually prevent us from pushing on extra elements after creating . It doesnt complain if i push an extra number
 // This has to do with how tuples had been implemented behind the scenes.. so its a limitation
@@ -144,7 +145,7 @@ fruitsAndTheirPriceResponse.pop();
 fruitsAndTheirPriceResponse.pop();
 console.log(fruitsAndTheirPriceResponse);
 // We can also make an array of tuples
-var fruitBasketArrayOfTuples = [["apple", 2], ["banana", 8], ["orange", 5]];
+const fruitBasketArrayOfTuples = [["apple", 2], ["banana", 8], ["orange", 5]];
 console.log(fruitBasketArrayOfTuples);
 /**
  *
@@ -164,7 +165,7 @@ var activityStatus;
     activityStatus[activityStatus["AWAY"] = 3] = "AWAY";
     activityStatus[activityStatus["OUT_OF_OFFICE"] = 4] = "OUT_OF_OFFICE"; // value 4
 })(activityStatus || (activityStatus = {}));
-var myStatus = activityStatus.ONLINE;
+const myStatus = activityStatus.ONLINE;
 function isBusy(status) {
     return status === activityStatus.BUSY;
 }
@@ -181,20 +182,20 @@ var gameResults;
     gameResults["DRAW"] = "Draw";
 })(gameResults || (gameResults = {}));
 // usage of above enum in a function
-var lotteryResults = function (gameResult) {
-    console.log("Today's lottery result is a ".concat(gameResult));
+const lotteryResults = (gameResult) => {
+    console.log(`Today's lottery result is a ${gameResult}`);
 };
 lotteryResults(gameResults.WIN);
 // another example
-var anotherLottery = function (result) {
+const anotherLottery = (result) => {
     if (result === gameResults.WIN) {
-        console.log("Congratulations you have won the lottery!");
+        console.log(`Congratulations you have won the lottery!`);
     }
     else if (result === gameResults.DRAW) {
-        console.log("Unfortunately, you drew with another person!");
+        console.log(`Unfortunately, you drew with another person!`);
     }
     else {
-        console.log("Unfortunately, you've lost the lottery.");
+        console.log(`Unfortunately, you've lost the lottery.`);
     }
 };
 anotherLottery(gameResults.WIN);
@@ -216,14 +217,14 @@ gettingDirections("Left"); // ✅
  *
  */
 // example 
-var id;
+let id;
 id = 10;
 id = "A10";
 // id = true --> this erors out because boolean isnt in the union. Type 'boolean' is not assignable to type 'string | number'
 // Using a union value: check first. Because the value could be either type. Typescript wont allow you to call .toUpperCase() for constant or variable
 // with string | number union type because a number doesnt have that method. So first you check which type it is with typeof operator and inside
 // each branch, based on the data that is passed in arguments, TS will know its type in each branch. This is called type narrowing.
-var printSomething = function (id) {
+const printSomething = (id) => {
     if (typeof id === "string") {
         console.log(id.toUpperCase());
     }
@@ -233,7 +234,7 @@ var printSomething = function (id) {
 };
 printSomething(98.99);
 printSomething("oh how gold and silver are useless now!");
-var rohit = {
+const rohit = {
     fullName: "Rohit Paul",
     personAge: 28,
     personNationality: "Indian",
@@ -255,27 +256,18 @@ console.log(rohit);
  *
  */
 // basic example
-var sum = function () {
-    var nums = [];
-    for (var _i = 0; _i < arguments.length; _i++) {
-        nums[_i] = arguments[_i];
-    }
-    var totalNo = 0;
-    for (var _a = 0, nums_1 = nums; _a < nums_1.length; _a++) {
-        var n = nums_1[_a];
+const sum = (...nums) => {
+    let totalNo = 0;
+    for (const n of nums) {
         totalNo += n;
     }
     return totalNo;
 };
 console.log(sum(1, 2, 3, 4, 5, 100));
 // another example
-function printSomeNames(greeting) {
-    var names = [];
-    for (var _i = 1; _i < arguments.length; _i++) {
-        names[_i - 1] = arguments[_i];
-    }
-    names.forEach(function (name) {
-        console.log("".concat(greeting, ", ").concat(name));
+function printSomeNames(greeting, ...names) {
+    names.forEach((name) => {
+        console.log(`${greeting}, ${name}`);
     });
 }
 printSomeNames("Hey", "Jack", "Locke", "Sawyer", "Kate");
@@ -289,16 +281,16 @@ printSomeNames("Hey", "Jack", "Locke", "Sawyer", "Kate");
  *
  */
 // basic example
-var someNames = ["Rohit", "Michael", "Locke", "Jack", "Ricardos"];
-someNames.forEach(function (name) {
-    console.log("Hello, ".concat(name));
+const someNames = ["Rohit", "Michael", "Locke", "Jack", "Ricardos"];
+someNames.forEach((name) => {
+    console.log(`Hello, ${name}`);
 });
-someNames.forEach(function (name1, index) {
-    console.log("".concat(index + 1, ". ").concat(name1));
+someNames.forEach((name1, index) => {
+    console.log(`${index + 1}. ${name1}`);
 });
-var add = function (x, y) { return x + y; };
+const add = (x, y) => x + y;
 console.log(add(10101, 1010));
-var multiply = function (x, y) { return x * y; };
+const multiply = (x, y) => x * y;
 console.log(multiply(2424, 2424));
 // example 2 - calling a function inside the parameter of another function
 function totalCalc(a, b, operation) {
@@ -337,7 +329,7 @@ console.log(advancedMakingDouble("hi", "-"));
  * 1. A callback function is something you give to another function as a parameter to basically "call this when youre ready"
  * 2.
  */
-var families = [
+let families = [
     {
         name: "Kathir",
         age: 27
@@ -348,6 +340,6 @@ var families = [
     }
 ];
 function getData(name) {
-    return name.map(function (n) { return n.name; });
+    return name.map((n) => n.name);
 }
 console.log(getData(families));
