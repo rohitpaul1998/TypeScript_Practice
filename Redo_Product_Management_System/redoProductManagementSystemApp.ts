@@ -216,8 +216,10 @@ const updateProduct = (id: number, editProduct: EditedProduct): Product | undefi
 // TESTS - try updating products
 // updateProduct(105, {newlyEditedProductName: "TVS 3000 Moped"})
 // updateProduct(105, {newlyEditedPrice: 499.99})
-// updateProduct(100, {newlyEditedStock: 0, newlyEditedAvailablityStatus: "Out of Stock"})
+
+updateProduct(102, {newlyEditedStock: 0, newlyEditedAvailablityStatus: "Out of Stock"})
 // getAllProducts()
+
 
 
 
@@ -244,9 +246,9 @@ const deleteProduct = (id: number): Product[] | undefined => {
 
 
 // TESTS - try deleting products..
-deleteProduct(100)
-deleteProduct(101)
-deleteProduct(6896)
+// deleteProduct(102)
+
+// deleteProduct(6896)
 // getAllProducts()
 
 
@@ -265,8 +267,8 @@ const getIndividualProductByItsId = (id: number): Product | undefined => {
 }
 
 // TEST - get individual product details..
-console.log(getIndividualProductByItsId(102));
-console.log(getIndividualProductByItsId(500));
+// console.log(getIndividualProductByItsId(104));
+// console.log(getIndividualProductByItsId(500));
 
 
 /**
@@ -282,7 +284,8 @@ const getProductsByItsName = (name: string): Product[] => {
     return products.filter((prod) => prod.productName.toLowerCase().includes(getName))
 }
 // TEST - searching products by name..
-console.log(getProductsByItsName("XL"));
+// console.log(getProductsByItsName("6G"));
+// getAllProducts()
 
 
 
@@ -304,6 +307,9 @@ const sortPriceHighToLow = (): Product[] => {
 const sortByPriceLowToHigh = (): Product[] => {
     return [...products].sort((a, b) => a.price - b.price)
 }
+
+// TEST
+// console.log(sortByPriceLowToHigh());
 
 
 /**

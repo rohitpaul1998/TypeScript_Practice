@@ -174,7 +174,7 @@ let items = [
 let nextItemId = 103;
 // add item for the shopping cart..
 const addItem = (itemName, itemPrice) => {
-    // check if item name has spaces in its itemName
+    // check if item name is empty 
     if (itemName.trim() === "") {
         console.log("WARNING: Item name cannot be empty.");
         return undefined;
@@ -283,3 +283,11 @@ viewItem();
 console.log("----- UPDATED ITEMS LIST -----");
 console.log(deleteItem(104));
 console.log(deleteItem(999));
+// separate function to get the deleted object alone..
+// find the id that you are going to delete..
+// const deletedId = items.find((item) => item.itemId === id)
+// if (deletedId === undefined){
+//   return undefined
+// } else {
+//     return deletedId
+// }

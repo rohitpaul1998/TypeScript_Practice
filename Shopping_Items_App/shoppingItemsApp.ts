@@ -237,7 +237,7 @@ let nextItemId: number = 103
 
 // add item for the shopping cart..
 const addItem = (itemName: string, itemPrice: number): ShoppingCart | undefined => {
-  // check if item name has spaces in its itemName
+  // check if item name is empty 
   if (itemName.trim() === ""){
     console.log("WARNING: Item name cannot be empty.");
     return undefined
