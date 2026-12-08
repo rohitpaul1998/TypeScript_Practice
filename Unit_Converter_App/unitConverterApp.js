@@ -46,7 +46,7 @@ function convertOperation(value, from, to) {
         return undefined;
     }
     else if (from === to) {
-        console.log(`No further action needed.`);
+        console.log("WARNING: No conversion performed since 'from' and 'to' are the same.");
         return undefined;
     }
     else if ((from !== "celsius" && value < 0) && (from !== "fahrenheit" && value < 0)) {

@@ -98,6 +98,7 @@ const getAllProducts = () => {
 // TEST - view all products
 console.log("------- VIEW ALL PRODUCTS -------");
 const updateProduct = (id, editProduct) => {
+    var _a, _b;
     // first we need to check if the productId for the product we want to update exists..
     const getProd = products.find((prod) => prod.productId === id);
     if (getProd === undefined) {
@@ -105,17 +106,17 @@ const updateProduct = (id, editProduct) => {
         return undefined;
     }
     // check if the product name that we may pass is empty..
-    if (editProduct.newlyEditedProductName?.trim() === "") {
+    if (((_a = editProduct.newlyEditedProductName) === null || _a === void 0 ? void 0 : _a.trim()) === "") {
         console.log("WARNING: The product name you want to edit cannot be empty!");
         return undefined;
     }
     // check if the edit product name is empty or not..
-    if (editProduct.newlyEditedDescription?.trim() === "") {
+    if (((_b = editProduct.newlyEditedDescription) === null || _b === void 0 ? void 0 : _b.trim()) === "") {
         console.log("WARNING: Description must not be empty!");
         return undefined;
     }
     // check if theres a duplicate product name or not..
-    if (products.some((prod) => prod.productName.toLowerCase() === editProduct.newlyEditedProductName?.toLowerCase())) {
+    if (products.some((prod) => { var _a; return prod.productName.toLowerCase() === ((_a = editProduct.newlyEditedProductName) === null || _a === void 0 ? void 0 : _a.toLowerCase()); })) {
         console.log(`WARNING: ${editProduct.newlyEditedProductName} already exists!`);
         return undefined;
     }

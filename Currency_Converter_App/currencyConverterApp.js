@@ -82,6 +82,8 @@ const currencyConversionOperation = (value, from, to) => {
         case `Pound Sterling to Euro`:
             const gbpToEur = value * 1.20;
             return gbpToEur;
+        default:
+            console.log("Invalid conversion.");
     }
 };
 // TESTS - for conversion
@@ -141,3 +143,91 @@ console.log(formatConvertedCurrencyAmountToAddCode(100, "US Dollar", "Indian Rup
 console.log(formatConvertedCurrencyAmountToAddCode(100, "US Dollar", "US Dollar"));
 console.log(formatConvertedCurrencyAmountToAddCode(NaN, "US Dollar", "Euro"));
 console.log(formatConvertedCurrencyAmountToAddCode(0, "Pound Sterling", "Euro"));
+// Efficient way to code above app:
+/**
+ * @Notes
+ * 1. In the function currencyConversionOperation() params, insert from and to whos type is of the enum CurrencyCode
+ * 2. In the switch case statement, directly use CurrencyCode.INR in the case name as the value for it will be "INR" from the enum that was created
+ * 3. Then in the case body, just use a return statement with the formula
+ * 4. For the formatConvertedCurrencyAmountToAddCode() function, instead of writing 12 else ifs, just check for undefined value.
+ * Then after, insert 1 return statement retuing the string literal in the format you want.
+ *
+ * Example:
+ *
+ * // Currency codes – used as the type for 'from' and 'to'
+enum CurrencyCode {
+    USD = "USD",
+    INR = "INR",
+    EUR = "EUR",
+    GBP = "GBP"
+}
+
+// Currency Conversion Operation
+const currencyConversionOperation = (value: number, from: CurrencyCode, to: CurrencyCode): number | undefined => {
+    // perform checks
+    if (Number.isNaN(value)) {
+        console.log(`WARNING: ${value} is not a valid amount.`);
+        return undefined
+    } else if (from === to) {
+        console.log(`WARNING: Invalid conversion attempted.`);
+        return undefined
+    } else if (value < 0) {
+        console.log(`WARNING: Currency amount cannot be negative.`);
+        return undefined
+    } else if (value === 0) {
+        console.log(`WARNING: Though 0 is a number, it cannot be used for conversion.`);
+        return undefined
+    }
+
+    // Perform conversions
+    switch (`${from} to ${to}`) {
+        case `${CurrencyCode.INR} to ${CurrencyCode.USD}`:
+            return value * 0.011
+        case `${CurrencyCode.INR} to ${CurrencyCode.EUR}`:
+            return value * 0.0100
+        case `${CurrencyCode.INR} to ${CurrencyCode.GBP}`:
+            return value * 0.0083
+        case `${CurrencyCode.USD} to ${CurrencyCode.INR}`:
+            return value * 92.35
+        case `${CurrencyCode.USD} to ${CurrencyCode.EUR}`:
+            return value * 0.92
+        case `${CurrencyCode.USD} to ${CurrencyCode.GBP}`:
+            return value * 0.77
+        case `${CurrencyCode.EUR} to ${CurrencyCode.INR}`:
+            return value * 100.13
+        case `${CurrencyCode.EUR} to ${CurrencyCode.USD}`:
+            return value * 1.09
+        case `${CurrencyCode.EUR} to ${CurrencyCode.GBP}`:
+            return value * 0.83
+        case `${CurrencyCode.GBP} to ${CurrencyCode.INR}`:
+            return value * 120.02
+        case `${CurrencyCode.GBP} to ${CurrencyCode.USD}`:
+            return value * 1.30
+        case `${CurrencyCode.GBP} to ${CurrencyCode.EUR}`:
+            return value * 1.20
+        default:
+            console.log(`WARNING: Conversion from ${from} to ${to} is not supported.`);
+            return undefined
+    }
+}
+
+// Format the converted amount into a readable sentence
+const formatConvertedCurrency = (value: number, from: CurrencyCode, to: CurrencyCode): string | undefined => {
+    const convertedAmount = currencyConversionOperation(value, from, to)
+
+    if (convertedAmount === undefined) {
+        return undefined          // the conversion function has already printed the reason
+    }
+
+    return `${value} ${from} is ${convertedAmount.toFixed(2)} ${to}`
+}
+
+// TESTS
+console.log(formatConvertedCurrency(100, CurrencyCode.INR, CurrencyCode.USD));   // 100 INR is 1.10 USD
+console.log(formatConvertedCurrency(100, CurrencyCode.USD, CurrencyCode.INR));   // 100 USD is 9235.00 INR
+console.log(formatConvertedCurrency(100, CurrencyCode.USD, CurrencyCode.USD));   // WARNING + undefined
+console.log(formatConvertedCurrency(NaN, CurrencyCode.USD, CurrencyCode.EUR));   // WARNING + undefined
+console.log(formatConvertedCurrency(50, CurrencyCode.GBP, CurrencyCode.EUR));    // 50 GBP is 60.00 EUR
+ *
+ *
+ */ 

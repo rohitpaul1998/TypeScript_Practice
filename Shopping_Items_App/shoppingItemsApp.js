@@ -232,12 +232,12 @@ const editItem = (id, newItemName, newItemPrice) => {
         return undefined;
     }
     // checking if newItemName has an empty string..
-    if (newItemName?.trim() === "") {
+    if ((newItemName === null || newItemName === void 0 ? void 0 : newItemName.trim()) === "") {
         console.log("WARNING: Item name cannot be empty.");
         return undefined;
     }
     // check if same name exists in the array..
-    if (items.some((item) => item.itemName.toLowerCase() === newItemName?.toLowerCase())) {
+    if (items.some((item) => item.itemName.toLowerCase() === (newItemName === null || newItemName === void 0 ? void 0 : newItemName.toLowerCase()))) {
         console.log(`WARNING: ${newItemName} already exists.`);
         return undefined;
     }
