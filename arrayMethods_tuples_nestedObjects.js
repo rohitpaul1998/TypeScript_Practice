@@ -84,3 +84,6 @@ console.log("Are all vehicles less than Rs. One Lakh?", isPriceLessThan1Lakh);
 var studentExamMarks = [89, 90, 100, 60, 40, 20];
 var totalMarks = studentExamMarks.reduce(function (runningTotal, currentValue) { return runningTotal + currentValue; }, 0);
 console.log("The total marks of these 6 students are: ".concat(totalMarks));
+// Array method - reduce - another example
+var randomNos = [89, 90, 10, 50, 100];
+// const getTheBiggestnumber = randomNos.reduce((r) =>)
